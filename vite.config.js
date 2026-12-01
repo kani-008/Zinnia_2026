@@ -16,9 +16,8 @@ export default defineConfig({
     }
   },
   server: {
-    // The Flask backend writes JSON into backend/data/ on every registration.
-    // Those files live under the project root, so without this the watcher
-    // fires a full page reload mid-request and aborts the in-flight fetch.
+    // Keep backend files ignored from Vite HMR watcher so server restarts or
+    // writes under backend/ do not trigger a full page reload mid-request.
     watch: {
       ignored: ['**/backend/**']
     },
